@@ -1,4 +1,3 @@
-
 ### Infeasible Code
 
 Infeasible code is code that is either not forward- or not backward-reachable. Infeasible code is not necessarily an error but it is a good indicator that something is wrong with the code and, e.g., in avionics, infeasible code is forbidden by current standards. 
@@ -78,4 +77,27 @@ The assignment `repos=0;` in the conditional choice is unreachable, but why is t
 To leave the loop again, the condition `repos == -1 && j < temp.length` must be violated. That is, either `repos!=-1` (which would make our statement unreachable) or `j >= temp.length`. If we go a few lines up, we can see the conditional choice `if (temp[j]=='a')` and this can only evaluate non-exceptional if `j < temp.length`. Hence, the only way to leave the loop is if `repos!=-1` and thus the conditional choice after the loop can never evaluate to `true`.
 
 
-
+Here is a second example of infeasible code after a loop:
+```java
+  public void infeasible08(String source, String searchString, int interncaret) {
+    int temphitpoint = -1;
+    boolean flaghitup = false;
+    int hitUp = 0;
+    do
+    {
+      flaghitup = false;
+      temphitpoint = source.indexOf(searchString, interncaret);
+      if(temphitpoint > 0 && temphitpoint < beginEndTag)
+      {
+        hitUp++;
+        flaghitup = true;
+        interncaret = temphitpoint + searchString.length();
+      }
+    } while(flaghitup);
+    if(hitUp == 0)
+    {
+      //unreachable beacuse the loop can only be left if hitUp++ is
+      //executed once.
+    }    
+  }
+```
