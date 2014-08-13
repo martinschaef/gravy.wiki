@@ -79,8 +79,8 @@ To leave the loop again, the condition `repos == -1 && j < temp.length` must be 
 
 Here is a second example of infeasible code after a loop:
 ```java
-public void infeasible08(String source, String searchString, 
-    int interncaret) {
+public void infeasible08(String source, 
+    String searchString, int interncaret) {
   int temphitpoint = -1;
   boolean flaghitup = false;
   int hitUp = 0;
