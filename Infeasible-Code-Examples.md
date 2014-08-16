@@ -55,6 +55,23 @@ public TaskDialog(Task task, Day day, boolean readOnly) {
 ```
 In the last line, we have an expression `task == null`, however, this expression can never evaluate to `true` because at the beginning of the function, task is already dereferenced (`txtDescription.setText(task.getDescription());`). That is, if we reach this expression, we already have the guarantee that `task != null`.
 
+##### Example from Tomcat
+This piece of infeasible code is found in Tomcat, org.apache.tomcat.util.IntrospectionUtils line 322.
+```java
+if (methodParams == null)
+  if (params == null || params.length == 0)
+    return methods[i];
+if (params == null)
+  if (methodParams == null || methodParams.length == 0)
+    return methods[i];
+if (params.length != methodParams.length)
+  continue;
+```
+Here, if either params or methodParams is Null, but the other one is not, we have the guarantee that the last check is reached and throws an exception. Just like any other infeasible code, this might not be a problem if the case does never occur. However, the program distinguish one case which inevitably fails if it is reachable and this is dangerous (and on top of that, we would not be able to reach full test coverage).
+
+
+
+
 #### Infeasible Code after Loops.
 Here is a tricky example of infeasible code that can only be found using the **-loopmode 1** option:
 ```java
