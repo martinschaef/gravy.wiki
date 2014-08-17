@@ -81,7 +81,7 @@ public synchronized void add(ELResolver elResolver) {
     ELResolver[] nr = new ELResolver[size + 1];
     ...
 ```
-Obviously the case where resolvers.length < size will cause problems.
+Obviously the case where `resolvers.length < size` will cause problems.
 
 #### Infeasible Code after Loops.
 Here is a tricky example of infeasible code that can only be found using the **-loopmode 1** option:
