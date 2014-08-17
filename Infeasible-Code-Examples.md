@@ -69,8 +69,19 @@ if (params.length != methodParams.length)
 ```
 Here, if either params or methodParams is Null, but the other one is not, we have the guarantee that the last check is reached and throws an exception. Just like any other infeasible code, this might not be a problem if the case does never occur. However, the program distinguish one case which inevitably fails if it is reachable and this is dangerous (and on top of that, we would not be able to reach full test coverage).
 
-
-
+##### Another Example in Tomcat
+Another example that was found in Tomcat and [reported](https://github.com/apache/tomcat/pull/13)
+```java
+public synchronized void add(ELResolver elResolver) {
+  super.add(elResolver);
+ 
+  if (resolvers.length < size) {
+    resolvers[size] = elResolver;
+  } else {
+    ELResolver[] nr = new ELResolver[size + 1];
+    ...
+```
+Obviously the case where resolvers.length < size will cause problems.
 
 #### Infeasible Code after Loops.
 Here is a tricky example of infeasible code that can only be found using the **-loopmode 1** option:
