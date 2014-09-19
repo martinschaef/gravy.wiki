@@ -122,7 +122,7 @@ public void infeasible08(String source,
       flaghitup = true;
       interncaret = temphitpoint + searchString.length();
     }
-  } while(flaghitup);
+  } while(!flaghitup);
   if(hitUp == 0)
   {
     //unreachable beacuse the loop can only be left if hitUp++ is
